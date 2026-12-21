@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">CS</div>
+        <div>
+          <h1>CYBER<span>SHIELD</span></h1>
+          <p class="tagline">Think Before You Click</p>
+        </div>
+      </div>
+      <span id="auth-badge" class="badge badge-muted">Checking...</span>
+    </header>
+
+    <section class="card">
+      <p class="label">Current Tab</p>
+      <p id="current-url" class="url-text">Loading active tab...</p>
+      <div id="quick-status" class="status-pill status-neutral">Analyzing URL...</div>
+      <ul id="quick-reasons" class="reasons-list"></ul>
+      <div style="margin-top: 8px;">
+        <label for="target-url-input" class="label" style="display:block; margin-bottom:4px;">URL to Scan (Tab or Pasted Link)</label>
+        <input id="target-url-input" type="url" placeholder="https://example.com/verify" class="input" />
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="result-header">
+        <p class="label">Live Page Inspection (Independent)</p>
+        <span id="page-audit-badge" class="badge badge-muted">Checking...</span>
+      </div>
+      <ul id="page-audit-list" class="reasons-list"></ul>
+      <div id="page-links-box" class="hidden" style="margin-top:8px;">
+        <p class="hint" style="margin-bottom:4px;">Outbound / flagged links on page (click to select):</p>
+        <div id="page-links-list" style="display:flex; flex-wrap:wrap; gap:4px;"></div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="btn-deep-scan" class="btn btn-primary">Deep Website Scan</button>
+      <button id="btn-oauth-scan" class="btn btn-secondary">Check Login / OAuth</button>
+    </section>
+
+    <section class="card">
+      <p class="label">Website Permissions</p>
+      <p id="perm-detected-note" class="hint">Detecting Chrome permissions for this site...</p>
+      <div class="perm-grid">
+        <label><input type="checkbox" value="camera" class="perm-check" /> Camera <span id="state-camera" class="perm-state"></span></label>
+        <label><input type="checkbox" value="microphone" class="perm-check" /> Microphone <span id="state-microphone" class="perm-state"></span></label>
+        <label><input type="checkbox" value="geolocation" class="perm-check" /> Location <span id="state-geolocation" class="perm-state"></span></label>
+        <label><input type="checkbox" value="notifications" class="perm-check" /> Notifications <span id="state-notifications" class="perm-state"></span></label>
+        <label><input type="checkbox" value="clipboard-read" class="perm-check" /> Clipboard <span id="state-clipboard" class="perm-state"></span></label>
+      </div>
+      <div class="actions" style="margin-top: 8px;">
+        <button id="btn-perm-scan" class="btn btn-secondary">Analyze Permissions</button>
+        <button id="btn-site-settings" class="btn btn-secondary">Site Settings →</button>
+      </div>
+    </section>
+
+    <section id="result-card" class="card hidden">
+      <div class="result-header">
+        <p class="label" id="result-title">Scan Result</p>
+        <span id="result-badge" class="badge"></span>
+      </div>
+      <p id="result-summary" class="summary-text"></p>
+      <ul id="result-findings" class="reasons-list"></ul>
+    </section>
+
+    <section id="auth-prompt" class="card hidden">
+      <p class="label">Connect CyberShield Account</p>
+      <p id="auth-message" class="hint">Sign in to run deep backend scans and save reports.</p>
+      <form id="ext-login-form" class="login-form">
+        <input id="ext-email" type="email" required placeholder="Email address" class="input" />
+        <input id="ext-password" type="password" required placeholder="Password" class="input" />
+        <button id="btn-ext-login" type="submit" class="btn btn-primary full-width">Sign In</button>
+      </form>
+      <p id="ext-login-error" class="error-text hidden"></p>
+    </section>
+
+    <footer class="footer">
+      <button id="btn-ext-logout" class="link-btn hidden">Sign Out</button>
+      <button id="btn-open-dashboard" class="link-btn">Open Web Dashboard →</button>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

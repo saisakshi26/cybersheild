@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* CyberShield authentication theme */
+
+.cyber-auth {
+  background:
+    radial-gradient(ellipse at 10% 15%, rgba(37, 99, 235, 0.12), transparent 35%),
+    radial-gradient(ellipse at 90% 85%, rgba(139, 92, 246, 0.12), transparent 38%),
+    #050b1c;
+}
+
+.cyber-auth-card {
+  background: linear-gradient(
+    145deg,
+    rgba(9, 24, 49, 0.96),
+    rgba(5, 13, 32, 0.96)
+  );
+  border: 1px solid rgba(34, 211, 238, 0.42);
+  box-shadow:
+    0 0 35px rgba(14, 165, 233, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  position: relative;
+}
+
+.cyber-auth-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.7),
+    transparent 45%,
+    rgba(139, 92, 246, 0.7)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.cyber-wave {
+  position: absolute;
+  width: 650px;
+  height: 260px;
+  border: 1px solid rgba(59, 130, 246, 0.14);
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+
+.cyber-wave-one {
+  left: -390px;
+  top: 180px;
+  box-shadow:
+    0 0 25px rgba(34, 211, 238, 0.08),
+    0 0 55px rgba(59, 130, 246, 0.08);
+}
+
+.cyber-wave-two {
+  right: -430px;
+  bottom: 100px;
+  border-color: rgba(139, 92, 246, 0.16);
+  box-shadow: 0 0 45px rgba(139, 92, 246, 0.1);
+}
+
+.cyber-auth input {
+  background: rgba(3, 12, 29, 0.8);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  color: #f8fafc;
+}
+
+.cyber-auth input:focus {
+  border-color: #22d3ee;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.1);
+}
+
+.cyber-auth input::placeholder {
+  color: #94a3b8;
+}
+
+.cyber-auth button[type="submit"] {
+  background: linear-gradient(100deg, #7c3aed, #2563eb, #06b6d4);
+  color: white;
+  box-shadow: 0 5px 25px rgba(37, 99, 235, 0.2);
+}
+
+.cyber-auth button[type="submit"]:hover {
+  filter: brightness(1.12);
+}
